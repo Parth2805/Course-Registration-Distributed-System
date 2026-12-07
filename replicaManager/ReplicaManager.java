@@ -20,36 +20,36 @@ public class ReplicaManager {
     byte[] payload = message.getBytes(StandardCharsets.UTF_8);
     DatagramPacket packet = new DatagramPacket(payload, payload.length, address, REPLICA_PORT);
 
-     try (DatagramSocket socket = new DatagramSocket()) {
+    try (DatagramSocket socket = new DatagramSocket()) {
       socket.send(packet);
     }
   }
 
   private void listenForSequencedRequests() {
-     try (DatagramSocket socket = new DatagramSocket(SEQUENCER_PORT)) {
+    try (DatagramSocket socket = new DatagramSocket(SEQUENCER_PORT)) {
       System.out.println("Replica manager listening for sequenced requests on " + SEQUENCER_PORT);
 
       while (true) {
         DatagramPacket packet = receive(socket);
         String message = decode(packet);
 
-         try {
+        try {
           routeRequest(message);
         } catch (IOException | RuntimeException e) {
           System.err.println("Unable to route sequenced request: " + e.getMessage());
         }
       }
     } catch (SocketException e) {
-       throw new IllegalStateException("Unable to bind the sequencer listener", e);
+      throw new IllegalStateException("Unable to bind the sequencer listener", e);
     } catch (IOException e) {
-       throw new IllegalStateException("Unable to receive a sequenced request", e);
+      throw new IllegalStateException("Unable to receive a sequenced request", e);
     }
   }
 
   private void routeRequest(String message) throws IOException {
     String[] fields = message.split(",", 3);
     if (fields.length < 2 || fields[1].isEmpty()) {
-       throw new IllegalArgumentException("Request is missing a department ID");
+      throw new IllegalArgumentException("Request is missing a department ID");
     }
 
     InetAddress replicaGroup;
@@ -64,14 +64,14 @@ public class ReplicaManager {
         replicaGroup = InetAddress.getByName("230.0.0.3");
         break;
       default:
-         throw new IllegalArgumentException("Unknown department ID: " + fields[1]);
+        throw new IllegalArgumentException("Unknown department ID: " + fields[1]);
     }
 
     multicast(message, replicaGroup);
   }
 
   private void listenForFrontEndReports() {
-     try (DatagramSocket socket = new DatagramSocket(FRONT_END_REPORT_PORT)) {
+    try (DatagramSocket socket = new DatagramSocket(FRONT_END_REPORT_PORT)) {
       System.out.println(
           "Replica manager listening for front-end reports on " + FRONT_END_REPORT_PORT);
 
@@ -83,9 +83,9 @@ public class ReplicaManager {
         }
       }
     } catch (SocketException e) {
-       throw new IllegalStateException("Unable to bind the front-end report listener", e);
+      throw new IllegalStateException("Unable to bind the front-end report listener", e);
     } catch (IOException e) {
-       throw new IllegalStateException("Unable to receive a front-end report", e);
+      throw new IllegalStateException("Unable to receive a front-end report", e);
     }
   }
 

@@ -56,7 +56,7 @@ public class CompServer {
     outer.put("Summer", summer);
 
     lock = new Object();
-     try {
+    try {
       fh = new FileHandler("G:/Server/COMPLogFile.log", true);
       logger.addHandler(fh);
       logger.setUseParentHandlers(false);
@@ -221,7 +221,7 @@ public class CompServer {
     DatagramSocket ds = null;
     if (advisor.contains(adId)) {
       if (outer.get(sem.trim()).containsKey(courseId.trim())) {
-         try {
+        try {
 
           DatagramPacket dp, dp1;
           byte[] buf = new byte[1000];
@@ -323,7 +323,7 @@ public class CompServer {
   public String listCourse(String adId, String sem) {
     DatagramSocket ds = null;
     if (advisor.contains(adId)) {
-       try {
+      try {
         byte[] buf = new byte[1000];
         byte[] buf1 = new byte[1000];
         DatagramPacket dp, dp1;
@@ -404,7 +404,7 @@ public class CompServer {
 
     synchronized (lock) {
       DatagramSocket ds = null;
-       try {
+      try {
         String msg;
         DatagramPacket dp;
         byte[] buf = new byte[1000];
@@ -762,7 +762,7 @@ public class CompServer {
   public String dropCourse(String studId, String courseId, String sem) {
     synchronized (lock) {
       DatagramSocket ds = null;
-       try {
+      try {
         DatagramPacket dp;
         String msg;
         byte[] buf = new byte[1000];
@@ -906,7 +906,7 @@ public class CompServer {
   }
 
   public String getSchedule(String studId) {
-     try {
+    try {
       System.out.println("Get Schedule");
       String schedule =
           "Course\tSemester\n"
@@ -925,7 +925,7 @@ public class CompServer {
   }
 
   public String swapCourse(String studId, String courseId, String sem, String newCourseId) {
-     try {
+    try {
       synchronized (lock) {
         String result = dropCourse(studId, courseId, sem);
         String compare = "DC1";
@@ -949,12 +949,12 @@ public class CompServer {
   public static void main(String[] args) {
     CompServer cs = new CompServer();
     System.out.println("COMP ready and waiting ...");
-     try {
+    try {
       Runnable task =
           () -> {
             DatagramSocket ds = null;
             while (true) {
-               try {
+              try {
                 System.out.println("Receiving INSE Request");
                 ds = new DatagramSocket(1235);
                 byte[] buf = new byte[1000];
@@ -1009,14 +1009,14 @@ public class CompServer {
             }
           };
       Thread t = new Thread(task);
-       t.start();
+      t.start();
 
       Runnable task1 =
           () -> {
             DatagramSocket ds = null;
             while (true) {
               System.out.println("Receiving SOEN Request");
-               try {
+              try {
                 ds = new DatagramSocket(1238);
                 byte[] buf = new byte[1000];
                 String msg = "";
@@ -1074,7 +1074,7 @@ public class CompServer {
             }
           };
       Thread t1 = new Thread(task1);
-       t1.start();
+      t1.start();
 
       Runnable task2 =
           () -> {
@@ -1082,7 +1082,7 @@ public class CompServer {
             DatagramSocket ds1 = null;
             while (true) {
               System.out.println("Receiving Replica Message and sending response to FE");
-               try {
+              try {
                 ms1 = new MulticastSocket(1700);
                 ds1 = new DatagramSocket(5001);
                 InetAddress ip = InetAddress.getByName("230.0.0.1");
@@ -1179,14 +1179,14 @@ public class CompServer {
             }
           };
       Thread t2 = new Thread(task2);
-       t2.start();
+      t2.start();
 
       Runnable task3 =
           () -> {
             DatagramSocket ds2 = null;
             while (true) {
               System.out.println("Receiving SW bug Message from RM");
-               try {
+              try {
                 ds2 = new DatagramSocket(2000);
                 byte buf[] = new byte[1000];
                 DatagramPacket dp2 = new DatagramPacket(buf, buf.length);
@@ -1201,7 +1201,7 @@ public class CompServer {
             }
           };
       Thread t3 = new Thread(task3);
-       t3.start();
+      t3.start();
 
     } catch (Exception e) {
       System.out.println("Main Method Exception: " + e.getStackTrace());

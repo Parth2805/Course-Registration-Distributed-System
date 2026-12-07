@@ -37,7 +37,7 @@ public class SOEN_Server implements SA_Interface {
     Summer = new HashMap<>();
     Counter = new HashMap<>();
 
-     try {
+    try {
       log = Logger.getLogger("SOEN Server");
       file = new FileHandler("G:/Logs/SOEN_Server.log", true);
       log.addHandler(file);
@@ -184,7 +184,7 @@ public class SOEN_Server implements SA_Interface {
 
     synchronized (lockA) {
       String r = "";
-       try {
+      try {
         if (CourseID.substring(0, 4).equalsIgnoreCase("SOEN")) {
           if (StudentID.substring(0, 5).equalsIgnoreCase("SOENS")) {
 
@@ -336,7 +336,7 @@ public class SOEN_Server implements SA_Interface {
             }
 
           } else {
-             try {
+            try {
 
               if (Database.get(Semester.trim().toString())
                   .containsKey(CourseID.trim().toString())) {
@@ -710,7 +710,7 @@ public class SOEN_Server implements SA_Interface {
   public String dropCourse(String StudentID, String CourseID, String Semester) {
     synchronized (lockA) {
       String r = "";
-       try {
+      try {
         if (CourseID.substring(0, 4).equalsIgnoreCase("SOEN")) {
           if (ifExist_drop(StudentID, CourseID, Semester)) {
             if (Semester.equalsIgnoreCase("Fall")) {
@@ -1020,7 +1020,7 @@ public class SOEN_Server implements SA_Interface {
           r = "\n Course Successfully Removed \n" + "\n__Records Affected__\n" + result;
           log.log(Level.INFO, "Course {0} removed from {1}", new Object[] {CourseID, Semester});
           DatagramSocket asocket = null;
-           try {
+          try {
             // COMP_SEND_RECEIVE
             asocket = new DatagramSocket();
             InetAddress aHost = InetAddress.getByName("localhost");
@@ -1101,7 +1101,7 @@ public class SOEN_Server implements SA_Interface {
             }
 
             DatagramSocket asocket = null;
-             try {
+            try {
               // COMP_SEND_RECEIVE
               asocket = new DatagramSocket();
               InetAddress aHost = InetAddress.getByName("localhost");
@@ -1188,7 +1188,7 @@ public class SOEN_Server implements SA_Interface {
             }
 
             DatagramSocket asocket = null;
-             try {
+            try {
               // COMP_SEND_RECEIVE
               asocket = new DatagramSocket();
               InetAddress aHost = InetAddress.getByName("localhost");
@@ -1275,7 +1275,7 @@ public class SOEN_Server implements SA_Interface {
             }
 
             DatagramSocket asocket = null;
-             try {
+            try {
               // COMP_SEND_RECEIVE
               asocket = new DatagramSocket();
               InetAddress aHost = InetAddress.getByName("localhost");
@@ -1345,7 +1345,7 @@ public class SOEN_Server implements SA_Interface {
 
   public static void main(String args[]) {
 
-     try {
+    try {
       SOEN_Server soen = new SOEN_Server();
 
       System.out.println("SOEN Server Up and Running");
@@ -1355,7 +1355,7 @@ public class SOEN_Server implements SA_Interface {
           () -> {
             DatagramSocket aSocket = null;
             while (true) {
-               try {
+              try {
                 aSocket = new DatagramSocket(4444);
                 byte[] buffer = new byte[1000];
                 DatagramPacket Reply = new DatagramPacket(buffer, buffer.length);
@@ -1366,7 +1366,7 @@ public class SOEN_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Enroll")) {
                   String ret = soen.enrollCourse(splited[1], splited[2], splited[3]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1376,7 +1376,7 @@ public class SOEN_Server implements SA_Interface {
                   String ret = soen.drop_external(splited[1], splited[2]);
                   System.out.println("Inside drop" + ret);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1385,7 +1385,7 @@ public class SOEN_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("list")) {
                   String ret = soen.listCourseAvailability(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1393,7 +1393,7 @@ public class SOEN_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Remove")) {
                   String ret = soen.removeCourse(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1415,7 +1415,7 @@ public class SOEN_Server implements SA_Interface {
           () -> {
             DatagramSocket aSocket = null;
             while (true) {
-               try {
+              try {
                 aSocket = new DatagramSocket(6666);
                 byte[] buffer = new byte[1000];
                 DatagramPacket Reply = new DatagramPacket(buffer, buffer.length);
@@ -1426,7 +1426,7 @@ public class SOEN_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Enroll")) {
                   String ret = soen.enrollCourse(splited[1], splited[2], splited[3]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1436,7 +1436,7 @@ public class SOEN_Server implements SA_Interface {
                   String ret = soen.drop_external(splited[1], splited[2]);
                   System.out.println("Inside drop" + ret);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1445,7 +1445,7 @@ public class SOEN_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("list")) {
                   String ret = soen.listCourseAvailability(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1453,7 +1453,7 @@ public class SOEN_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Remove")) {
                   String ret = soen.removeCourse(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1476,7 +1476,7 @@ public class SOEN_Server implements SA_Interface {
             DatagramSocket ds1 = null;
             while (true) {
               System.out.println("Receiving Replica Message and sending response to FE");
-               try {
+              try {
                 ms1 = new MulticastSocket(1700);
                 ds1 = new DatagramSocket(6002);
                 InetAddress ip = InetAddress.getByName("230.0.0.2");
@@ -1562,13 +1562,13 @@ public class SOEN_Server implements SA_Interface {
           };
 
       Thread t = new Thread(task);
-       t.start();
+      t.start();
 
       Thread t2 = new Thread(task2);
-       t2.start();
+      t2.start();
 
       Thread t3 = new Thread(task3);
-       t3.start();
+      t3.start();
 
     } catch (Exception e) {
       System.out.println(e.getMessage());

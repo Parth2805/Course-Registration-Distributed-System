@@ -42,7 +42,7 @@ public class COMP_Server implements SA_Interface {
 
     Counter = new HashMap<>();
 
-     try {
+    try {
 
       log = Logger.getLogger("COMP Server");
       file = new FileHandler("G:/Logs/COMP_Server.log", true);
@@ -327,7 +327,7 @@ public class COMP_Server implements SA_Interface {
 
     synchronized (lockA) {
       String r = "default";
-       try {
+      try {
         if (CourseID.substring(0, 4).equalsIgnoreCase("COMP")) {
           if (StudentID.substring(0, 5).equalsIgnoreCase("COMPS")) {
             int check = 0;
@@ -476,7 +476,7 @@ public class COMP_Server implements SA_Interface {
             // }
           } else {
             System.out.println("Inside else of enroll for " + StudentID);
-             try {
+            try {
               if (Database.get(Semester.trim().toString())
                   .containsKey(CourseID.trim().toString())) {
                 int i = Database.get(Semester.trim().toString()).get(CourseID.trim().toString());
@@ -809,7 +809,7 @@ public class COMP_Server implements SA_Interface {
   public String dropCourse(String StudentID, String CourseID, String Semester) {
     synchronized (lockA) {
       String r = "";
-       try {
+      try {
         if (CourseID.substring(0, 4).equalsIgnoreCase("COMP")) {
           if (ifExist_drop(StudentID, CourseID, Semester)) {
             if (Semester.equalsIgnoreCase("Fall")) {
@@ -1007,7 +1007,7 @@ public class COMP_Server implements SA_Interface {
         r = "RC1";
         log.log(Level.INFO, "Course {0} removed from {1}", new Object[] {CourseID, Semester});
         DatagramSocket asocket = null;
-         try {
+        try {
           // SOEN_SEND_RECEIVE
           asocket = new DatagramSocket();
           InetAddress aHost = InetAddress.getByName("localhost");
@@ -1082,7 +1082,7 @@ public class COMP_Server implements SA_Interface {
                       + "\n";
             }
             DatagramSocket asocket = null;
-             try {
+            try {
               // SOEN_SEND_RECEIVE
               asocket = new DatagramSocket();
               InetAddress aHost = InetAddress.getByName("localhost");
@@ -1167,7 +1167,7 @@ public class COMP_Server implements SA_Interface {
                       + "\n";
             }
             DatagramSocket asocket = null;
-             try {
+            try {
               // SOEN_SEND_RECEIVE
               asocket = new DatagramSocket();
               InetAddress aHost = InetAddress.getByName("localhost");
@@ -1251,7 +1251,7 @@ public class COMP_Server implements SA_Interface {
                       + "\n";
             }
             DatagramSocket asocket = null;
-             try {
+            try {
               // SOEN_SEND_RECEIVE
               asocket = new DatagramSocket();
               InetAddress aHost = InetAddress.getByName("localhost");
@@ -1323,7 +1323,7 @@ public class COMP_Server implements SA_Interface {
   public static void main(String args[]) {
     int crashCounter;
     ArrayList<String> queue = new ArrayList<String>();
-     try {
+    try {
 
       COMP_Server cs = new COMP_Server();
       System.out.println("COMP Server Up & Running");
@@ -1333,7 +1333,7 @@ public class COMP_Server implements SA_Interface {
           () -> {
             DatagramSocket aSocket = null;
             while (true) {
-               try {
+              try {
                 aSocket = new DatagramSocket(2222);
                 byte[] buffer = new byte[1000];
                 DatagramPacket Reply = new DatagramPacket(buffer, buffer.length);
@@ -1349,7 +1349,7 @@ public class COMP_Server implements SA_Interface {
                   String ret = cs.enrollCourse(splited[1], splited[2], splited[3]);
                   System.out.println(splited[2] + " Enroll: " + ret);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1357,7 +1357,7 @@ public class COMP_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Drop")) {
                   String ret = cs.drop_external(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1366,7 +1366,7 @@ public class COMP_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("list")) {
                   String ret = cs.listCourseAvailability(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1374,7 +1374,7 @@ public class COMP_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Remove")) {
                   String ret = cs.removeCourse(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1395,7 +1395,7 @@ public class COMP_Server implements SA_Interface {
           () -> {
             DatagramSocket aSocket = null;
             while (true) {
-               try {
+              try {
                 aSocket = new DatagramSocket(3333);
                 byte[] buffer = new byte[1000];
                 DatagramPacket Reply = new DatagramPacket(buffer, buffer.length);
@@ -1412,7 +1412,7 @@ public class COMP_Server implements SA_Interface {
 
                   System.out.println(splited[2] + " Enroll: " + ret);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1421,7 +1421,7 @@ public class COMP_Server implements SA_Interface {
                   String ret = cs.drop_external(splited[1], splited[2]);
                   System.out.println(ret);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1430,7 +1430,7 @@ public class COMP_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("list")) {
                   String ret = cs.listCourseAvailability(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1438,7 +1438,7 @@ public class COMP_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Remove")) {
                   String ret = cs.removeCourse(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1460,7 +1460,7 @@ public class COMP_Server implements SA_Interface {
             DatagramSocket ds1 = null;
             while (true) {
               System.out.println("Receiving Replica Message and sending response to FE");
-               try {
+              try {
                 ms1 = new MulticastSocket(1700);
                 ds1 = new DatagramSocket(6001);
                 InetAddress ip = InetAddress.getByName("230.0.0.1");
@@ -1559,7 +1559,7 @@ public class COMP_Server implements SA_Interface {
             DatagramSocket ds2 = null;
             while (true) {
               System.out.println("Receiving crash Message from FE");
-               try {
+              try {
                 ds2 = new DatagramSocket(2000);
                 byte buf[] = new byte[1000];
                 DatagramPacket dp2 = new DatagramPacket(buf, buf.length);
@@ -1581,10 +1581,10 @@ public class COMP_Server implements SA_Interface {
       Thread t3 = new Thread(task3);
       Thread t4 = new Thread(task4);
 
-       t.start();
-       t2.start();
-       t3.start();
-       t4.start();
+      t.start();
+      t2.start();
+      t3.start();
+      t4.start();
 
     } catch (Exception e) {
     }

@@ -61,7 +61,7 @@ public class SoenServer {
 
     lock = new Object();
 
-     try {
+    try {
       fh = new FileHandler("G:/Server/SoenLogFile.log", true);
       logger.addHandler(fh);
       logger.setUseParentHandlers(false);
@@ -228,7 +228,7 @@ public class SoenServer {
     DatagramSocket ds = null;
     if (advisor.contains(adId)) {
       if (outer.get(sem.trim()).containsKey(courseId.trim())) {
-         try {
+        try {
 
           DatagramPacket dp, dp1;
           byte[] buf = new byte[1000];
@@ -325,7 +325,7 @@ public class SoenServer {
   public String listCourse(String adId, String sem) {
     DatagramSocket ds = null;
     if (advisor.contains(adId)) {
-       try {
+      try {
 
         byte[] buf = new byte[1000];
         byte[] buf1 = new byte[1000];
@@ -411,7 +411,7 @@ public class SoenServer {
   public String enrolCourse(String studId, String courseId, String sem) {
     synchronized (lock) {
       DatagramSocket ds = null;
-       try {
+      try {
         String msg;
         DatagramPacket dp;
         byte[] buf = new byte[1000];
@@ -775,7 +775,7 @@ public class SoenServer {
   public String dropCourse(String studId, String courseId, String sem) {
     synchronized (lock) {
       DatagramSocket ds = null;
-       try {
+      try {
         DatagramPacket dp;
         String msg;
         byte[] buf = new byte[1000];
@@ -920,7 +920,7 @@ public class SoenServer {
   }
 
   public String getSchedule(String studId) {
-     try {
+    try {
       System.out.println("Get Schedule");
       String schedule =
           "Course\tSemester\n"
@@ -939,7 +939,7 @@ public class SoenServer {
   }
 
   public String swapCourse(String studId, String courseId, String sem, String newCourseId) {
-     try {
+    try {
       synchronized (lock) {
         String result = dropCourse(studId, courseId, sem);
         String compare = "DC1";
@@ -961,7 +961,7 @@ public class SoenServer {
   }
 
   public static void main(String[] args) {
-     try {
+    try {
       SoenServer se = new SoenServer();
       System.out.println("SOEN ready and waiting ...");
 
@@ -969,7 +969,7 @@ public class SoenServer {
           () -> {
             DatagramSocket ds = null;
             while (true) {
-               try {
+              try {
                 System.out.println("Receiving INSE Request");
                 ds = new DatagramSocket(1236);
                 byte[] buf = new byte[1000];
@@ -1025,14 +1025,14 @@ public class SoenServer {
             }
           };
       Thread t = new Thread(task);
-       t.start();
+      t.start();
 
       Runnable task1 =
           () -> {
             DatagramSocket ds1 = null;
             while (true) {
               System.out.println("Receiving COMP Request");
-               try {
+              try {
                 ds1 = new DatagramSocket(1232);
                 byte[] buf = new byte[1000];
                 String msg = "";
@@ -1088,7 +1088,7 @@ public class SoenServer {
             }
           };
       Thread t1 = new Thread(task1);
-       t1.start();
+      t1.start();
 
       Runnable task2 =
           () -> {
@@ -1096,7 +1096,7 @@ public class SoenServer {
             DatagramSocket ds1 = null;
             while (true) {
               System.out.println("Receiving Replica Message and sending response to FE");
-               try {
+              try {
                 ms1 = new MulticastSocket(1700);
                 ds1 = new DatagramSocket(5002);
                 InetAddress ip = InetAddress.getByName("230.0.0.2");
@@ -1184,7 +1184,7 @@ public class SoenServer {
             }
           };
       Thread t2 = new Thread(task2);
-       t2.start();
+      t2.start();
 
     } catch (Exception e) {
       System.out.println("Main Method Exception: " + e.getMessage());

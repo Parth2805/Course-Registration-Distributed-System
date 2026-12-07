@@ -145,7 +145,7 @@ public class Comp {
 
   void receive() {
 
-     try {
+    try {
 
       DatagramSocket ds = new DatagramSocket(9001);
       while (true) {
@@ -270,7 +270,7 @@ public class Comp {
 
   String call_other(String purpose, String courseid, String sem, int port) {
     String msg = "";
-     try {
+    try {
       DatagramSocket asocket = new DatagramSocket();
       byte[] scourseid = new byte[1000];
       byte[] spurpose = new byte[1000];
@@ -669,7 +669,7 @@ public class Comp {
       DatagramSocket ds1 = null;
       while (true) {
         System.out.println("Receiving Replica Message and sending response to FE");
-         try {
+        try {
           ms1 = new MulticastSocket(1700);
           ds1 = new DatagramSocket(4001);
           InetAddress ip = InetAddress.getByName("230.0.0.1");

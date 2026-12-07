@@ -17,7 +17,7 @@ Front end ── UDP ──> Sequencer ──> Replica manager
                                   UDP responses
 ```
 
-The front end exposes the CORBA service, sequences requests through the sequencer, and forwards them through the replica manager to the department replica. The current Maven build uses the Replica 3 implementation. Replica 1 and Replica 2 contain separate implementations and are not included in that build.
+The front end exposes a CORBA service and sends each request to the sequencer. The sequencer assigns a sequence ID, and the replica manager forwards the request by multicast to the matching department replica. The current Maven build uses the Replica 3 implementation. Replica 1 and Replica 2 contain separate implementations and are not included in that build.
 
 ## Technology
 
@@ -38,10 +38,15 @@ Maven resolves the JacORB dependencies declared in [`Client/pom.xml`](Client/pom
 
 ## Run the localhost demo
 
-The local demo requires the NameService, sequencer, replica manager, all three Replica 3 servers, and the front end. Start each command in its own PowerShell terminal, in the order below. In each terminal, first run this setup from the repository root:
+The local demo requires the NameService, sequencer, replica manager, all three Replica 3 servers, and the front end. From the repository root, generate the dependency classpath once:
 
 ```powershell
 mvn -f Client\pom.xml dependency:build-classpath "-Dmdep.outputFile=$((Get-Location).Path)\Client\target\classpath.txt"
+```
+
+Start each service in its own PowerShell terminal, in the order below. In every terminal, define the Java executable and classpath:
+
+```powershell
 $java = Join-Path $env:JAVA_HOME 'bin\java.exe'
 $classPath = 'Client\target\classes;' + (Get-Content 'Client\target\classpath.txt' -Raw).Trim()
 ```

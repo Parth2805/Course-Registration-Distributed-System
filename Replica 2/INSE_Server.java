@@ -42,7 +42,7 @@ public class INSE_Server implements SA_Interface {
     Advisor.add("INSEA2222");
     Advisor.add("INSEA3333");
 
-     try {
+    try {
       log = Logger.getLogger("INSE Server");
       file = new FileHandler("G:/Logs/INSE_Server.log", true);
       log.addHandler(file);
@@ -182,7 +182,7 @@ public class INSE_Server implements SA_Interface {
   public String enrollCourse(String StudentID, String CourseID, String Semester) {
     synchronized (lockA) {
       String r = "";
-       try {
+      try {
         if (CourseID.substring(0, 4).equalsIgnoreCase("INSE")) {
           if (StudentID.substring(0, 5).equalsIgnoreCase("INSES")) {
 
@@ -332,7 +332,7 @@ public class INSE_Server implements SA_Interface {
               }
             }
           } else {
-             try {
+            try {
               if (Database.get(Semester.trim().toString())
                   .containsKey(CourseID.trim().toString())) {
                 int i = Database.get(Semester.trim().toString()).get(CourseID.trim().toString());
@@ -679,7 +679,7 @@ public class INSE_Server implements SA_Interface {
   public String dropCourse(String StudentID, String CourseID, String Semester) {
     synchronized (lockA) {
       String r = "";
-       try {
+      try {
         if (CourseID.substring(0, 4).equalsIgnoreCase("INSE")) {
 
           if (ifExist_drop(StudentID, CourseID, Semester)) {
@@ -885,7 +885,7 @@ public class INSE_Server implements SA_Interface {
           r = "\n Course Successfully Removed \n" + "\n__Records Affected__\n" + result;
           log.log(Level.INFO, "Course {0} removed from {1}", new Object[] {CourseID, Semester});
           DatagramSocket asocket = null;
-           try {
+          try {
             // COMP_SEND_RECEIVE
             asocket = new DatagramSocket();
             InetAddress aHost = InetAddress.getByName("localhost");
@@ -966,7 +966,7 @@ public class INSE_Server implements SA_Interface {
                       + "\n";
             }
             DatagramSocket asocket = null;
-             try {
+            try {
               // COMP_SEND_RECEIVE
               asocket = new DatagramSocket();
               InetAddress aHost = InetAddress.getByName("localhost");
@@ -1052,7 +1052,7 @@ public class INSE_Server implements SA_Interface {
                       + "\n";
             }
             DatagramSocket asocket = null;
-             try {
+            try {
               // COMP_SEND_RECEIVE
               asocket = new DatagramSocket();
               InetAddress aHost = InetAddress.getByName("localhost");
@@ -1137,7 +1137,7 @@ public class INSE_Server implements SA_Interface {
                       + "\n";
             }
             DatagramSocket asocket = null;
-             try {
+            try {
               // COMP_SEND_RECEIVE
               asocket = new DatagramSocket();
               InetAddress aHost = InetAddress.getByName("localhost");
@@ -1207,7 +1207,7 @@ public class INSE_Server implements SA_Interface {
   }
 
   public static void main(String args[]) {
-     try {
+    try {
       INSE_Server inse = new INSE_Server();
       System.out.println("INSE Server Up & Running.....");
       // wait for invocations from Replica Manager
@@ -1217,7 +1217,7 @@ public class INSE_Server implements SA_Interface {
           () -> {
             DatagramSocket aSocket = null;
             while (true) {
-               try {
+              try {
                 aSocket = new DatagramSocket(5555);
                 byte[] buffer = new byte[100000];
                 DatagramPacket Reply = new DatagramPacket(buffer, buffer.length);
@@ -1227,7 +1227,7 @@ public class INSE_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Enroll")) {
                   String ret = inse.enrollCourse(splited[1], splited[2], splited[3]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1236,7 +1236,7 @@ public class INSE_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Drop")) {
                   String ret = inse.drop_external(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1245,7 +1245,7 @@ public class INSE_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("list")) {
                   String ret = inse.listCourseAvailability(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1253,7 +1253,7 @@ public class INSE_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Remove")) {
                   String ret = inse.removeCourse(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1273,7 +1273,7 @@ public class INSE_Server implements SA_Interface {
           () -> {
             DatagramSocket aSocket = null;
             while (true) {
-               try {
+              try {
                 aSocket = new DatagramSocket(7777);
                 byte[] buffer = new byte[100000];
                 DatagramPacket Reply = new DatagramPacket(buffer, buffer.length);
@@ -1283,7 +1283,7 @@ public class INSE_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Enroll")) {
                   String ret = inse.enrollCourse(splited[1], splited[2], splited[3]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1292,7 +1292,7 @@ public class INSE_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Drop")) {
                   String ret = inse.drop_external(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1301,7 +1301,7 @@ public class INSE_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("list")) {
                   String ret = inse.listCourseAvailability(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1309,7 +1309,7 @@ public class INSE_Server implements SA_Interface {
                 if (splited[0].equalsIgnoreCase("Remove")) {
                   String ret = inse.removeCourse(splited[1], splited[2]);
                   byte[] temp = new byte[1000];
-                   temp = ret.getBytes();
+                  temp = ret.getBytes();
                   DatagramPacket se =
                       new DatagramPacket(temp, temp.length, Reply.getAddress(), Reply.getPort());
                   aSocket.send(se);
@@ -1330,7 +1330,7 @@ public class INSE_Server implements SA_Interface {
             DatagramSocket ds1 = null;
             while (true) {
               System.out.println("Receiving Replica Message and sending response to FE");
-               try {
+              try {
                 ms1 = new MulticastSocket(1700);
                 ds1 = new DatagramSocket(6003);
                 InetAddress ip = InetAddress.getByName("230.0.0.3");
@@ -1420,9 +1420,9 @@ public class INSE_Server implements SA_Interface {
       Thread t2 = new Thread(task2);
       Thread t3 = new Thread(task3);
 
-       t.start();
-       t2.start();
-       t3.start();
+      t.start();
+      t2.start();
+      t3.start();
     } catch (Exception e) {
       System.out.println(e.getMessage());
     }

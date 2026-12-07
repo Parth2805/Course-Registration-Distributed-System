@@ -20,7 +20,7 @@ public class Client {
   private static final String SMOKE_TEST_ARGUMENT = "--smoke-test";
 
   public static void main(String[] args)
-       throws NotFound,
+      throws NotFound,
           CannotProceed,
           org.omg.CosNaming.NamingContextPackage.InvalidName,
           InterruptedException,
@@ -36,7 +36,7 @@ public class Client {
   }
 
   private static Hello connectToFrontEnd(String[] args)
-       throws NotFound, CannotProceed, org.omg.CosNaming.NamingContextPackage.InvalidName {
+      throws NotFound, CannotProceed, org.omg.CosNaming.NamingContextPackage.InvalidName {
     Properties orbProperties = new Properties();
     orbProperties.setProperty("org.omg.CORBA.ORBClass", "org.jacorb.orb.ORB");
     orbProperties.setProperty("org.omg.CORBA.ORBSingletonClass", "org.jacorb.orb.ORBSingleton");
@@ -52,12 +52,12 @@ public class Client {
             .toArray(String[]::new);
     ORB orb = ORB.init(orbArgs, orbProperties);
 
-     try {
+    try {
       org.omg.CORBA.Object nameService = orb.resolve_initial_references("NameService");
       NamingContextExt namingContext = NamingContextExtHelper.narrow(nameService);
       return HelloHelper.narrow(namingContext.resolve_str("Hello1"));
     } catch (InvalidName e) {
-       throw new IllegalStateException("Unable to resolve the CORBA NameService", e);
+      throw new IllegalStateException("Unable to resolve the CORBA NameService", e);
     }
   }
 
@@ -211,7 +211,7 @@ public class Client {
             () -> service.removeCourseA("COMPA1111", "COMP7001", "Fall"));
     ExecutorService executor = Executors.newFixedThreadPool(requests.size());
 
-     try {
+    try {
       List<Future<String>> results = executor.invokeAll(requests);
       for (int i = 0; i < results.size(); i++) {
         System.out.println("Smoke test " + (i + 1) + " response: " + results.get(i).get());

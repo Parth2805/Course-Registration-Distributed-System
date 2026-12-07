@@ -54,7 +54,7 @@ public class InseServer {
     outer.put("Summer", summer);
 
     lock = new Object();
-     try {
+    try {
       fh = new FileHandler("G:/Server/INSELogFile.log", true);
       logger.addHandler(fh);
       logger.setUseParentHandlers(false);
@@ -222,7 +222,7 @@ public class InseServer {
     DatagramSocket ds = null;
     if (advisor.contains(adId)) {
       if (outer.get(sem.trim()).containsKey(courseId.trim())) {
-         try {
+        try {
 
           DatagramPacket dp, dp1;
           byte[] buf = new byte[1000];
@@ -319,7 +319,7 @@ public class InseServer {
   public String listCourse(String adId, String sem) {
     DatagramSocket ds = null;
     if (advisor.contains(adId)) {
-       try {
+      try {
 
         byte[] buf = new byte[1000];
         byte[] buf1 = new byte[1000];
@@ -400,7 +400,7 @@ public class InseServer {
   public String enrolCourse(String studId, String courseId, String sem) {
     synchronized (lock) {
       DatagramSocket ds = null;
-       try {
+      try {
         String msg;
         DatagramPacket dp;
         byte[] buf = new byte[1000];
@@ -755,7 +755,7 @@ public class InseServer {
   public String dropCourse(String studId, String courseId, String sem) {
     synchronized (lock) {
       DatagramSocket ds = null;
-       try {
+      try {
         DatagramPacket dp;
         String msg;
         byte[] buf = new byte[1000];
@@ -898,7 +898,7 @@ public class InseServer {
   }
 
   public String getSchedule(String studId) {
-     try {
+    try {
       System.out.println("Get Schedule");
       String schedule =
           "Course\tSemester\n"
@@ -917,7 +917,7 @@ public class InseServer {
   }
 
   public String swapCourse(String studId, String courseId, String sem, String newCourseId) {
-     try {
+    try {
       synchronized (lock) {
         String result = dropCourse(studId, courseId, sem);
         String compare = "DC1";
@@ -939,7 +939,7 @@ public class InseServer {
   }
 
   public static void main(String[] args) {
-     try {
+    try {
       InseServer inse = new InseServer();
       System.out.println("INSE ready and waiting ...");
       Runnable task =
@@ -948,7 +948,7 @@ public class InseServer {
 
             while (true) {
               System.out.println("Receiving SOEN Request");
-               try {
+              try {
                 ds = new DatagramSocket(1234);
                 byte[] buf = new byte[1000];
                 String msg = "";
@@ -1005,14 +1005,14 @@ public class InseServer {
           };
 
       Thread t = new Thread(task);
-       t.start();
+      t.start();
 
       Runnable task1 =
           () -> {
             DatagramSocket ds = null;
             while (true) {
               System.out.println("Receiving COMP Request");
-               try {
+              try {
                 Thread.sleep(10000);
                 ds = new DatagramSocket(1237);
                 byte[] buf = new byte[1000];
@@ -1069,7 +1069,7 @@ public class InseServer {
             }
           };
       Thread t1 = new Thread(task1);
-       t1.start();
+      t1.start();
 
       Runnable task2 =
           () -> {
@@ -1077,7 +1077,7 @@ public class InseServer {
             DatagramSocket ds1 = null;
             while (true) {
               System.out.println("Receiving Replica Message and sending response to FE");
-               try {
+              try {
                 ms1 = new MulticastSocket(1700);
                 ds1 = new DatagramSocket(5003);
                 InetAddress ip = InetAddress.getByName("230.0.0.3");
@@ -1165,7 +1165,7 @@ public class InseServer {
             }
           };
       Thread t2 = new Thread(task2);
-       t2.start();
+      t2.start();
 
     } catch (Exception e) {
       System.out.println("Main Method Exception: " + e.getStackTrace());

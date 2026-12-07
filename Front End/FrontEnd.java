@@ -56,7 +56,7 @@ class HelloImpl extends HelloPOA {
     DatagramPacket dp3 = null;
     String rajan = "", parth = "", kishan = "";
 
-     try {
+    try {
 
       long v1, v2, v3;
       final long startTime = System.currentTimeMillis();
@@ -148,7 +148,7 @@ class HelloImpl extends HelloPOA {
 
       if (flag == 1) {
 
-         try {
+        try {
 
           String replicaManagerHost =
               Boolean.getBoolean("course.localDemo") ? "127.0.0.1" : "132.205.93.50";
@@ -186,7 +186,7 @@ class HelloImpl extends HelloPOA {
 
   private String callLocalReplica(String msg) {
     if (msg.length() < 4) {
-       throw new IllegalArgumentException("Local demo request must include a department ID.");
+      throw new IllegalArgumentException("Local demo request must include a department ID.");
     }
 
     int responsePort;
@@ -201,10 +201,10 @@ class HelloImpl extends HelloPOA {
         responsePort = 7003;
         break;
       default:
-         throw new IllegalArgumentException("Unsupported department in local demo request: " + msg);
+        throw new IllegalArgumentException("Unsupported department in local demo request: " + msg);
     }
 
-     try (DatagramSocket responseSocket = new DatagramSocket(responsePort);
+    try (DatagramSocket responseSocket = new DatagramSocket(responsePort);
         DatagramSocket requestSocket = new DatagramSocket()) {
       responseSocket.setSoTimeout(maxDelay);
       InetAddress localHost = InetAddress.getByName("127.0.0.1");
@@ -221,7 +221,7 @@ class HelloImpl extends HelloPOA {
       System.out.println("Local replica response: " + code);
       return responseMessages.containsKey(code) ? responseMessages.get(code) : code;
     } catch (IOException e) {
-       throw new IllegalStateException("Local replica request failed for " + msg, e);
+      throw new IllegalStateException("Local replica request failed for " + msg, e);
     }
   }
 

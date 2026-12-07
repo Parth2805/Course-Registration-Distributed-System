@@ -17,7 +17,7 @@ public class Sequencer {
     String sequencedRequest = nextSequenceId + "," + request;
     byte[] payload = sequencedRequest.getBytes(StandardCharsets.UTF_8);
 
-     try (DatagramSocket socket = new DatagramSocket()) {
+    try (DatagramSocket socket = new DatagramSocket()) {
       DatagramPacket packet =
           new DatagramPacket(
               payload, payload.length, InetAddress.getByName("localhost"), REPLICA_MANAGER_PORT);
@@ -30,7 +30,7 @@ public class Sequencer {
   }
 
   private void listenForRequests() {
-     try (DatagramSocket socket = new DatagramSocket(FRONT_END_PORT)) {
+    try (DatagramSocket socket = new DatagramSocket(FRONT_END_PORT)) {
       System.out.println("Sequencer listening on UDP port " + FRONT_END_PORT);
 
       while (true) {
@@ -44,9 +44,9 @@ public class Sequencer {
         forwardRequest(request);
       }
     } catch (SocketException e) {
-       throw new IllegalStateException("Unable to bind the sequencer port", e);
+      throw new IllegalStateException("Unable to bind the sequencer port", e);
     } catch (IOException e) {
-       throw new IllegalStateException("Unable to receive a front-end request", e);
+      throw new IllegalStateException("Unable to receive a front-end request", e);
     }
   }
 
